@@ -8,6 +8,13 @@
       "when": 1796753478834,
       "tag": "0000_create_smashdown_players_and_rooms",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796754362432,
+      "tag": "0001_restrict_player_trigger_function",
+      "breakpoints": true
     }
   ]
 }

@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Architecture
+
+- The SMASHDOWN browser game lives in `src/game/`; keep WebGL and DOM bootstrapping behind the `ClientOnly` boundary in `src/routes/index.tsx` because the game cannot run during SSR.
+- Multiplayer rules live in the pure `src/lib/mpEngine.ts` module and persist through `src/lib/mpStore.ts`; never move authoritative room state back into process memory because published server functions are stateless.
+- Registered identities use Lovable Cloud profiles while guests use hashed, HttpOnly cookie sessions; all privileged player and room writes must remain behind verified server-route checks.

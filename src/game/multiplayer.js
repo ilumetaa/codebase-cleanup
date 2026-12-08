@@ -305,7 +305,7 @@ export function createMultiplayer(mp, api) {
   outBtn.addEventListener('click', async () => {
     if (net.joined) return;
     try { await api2('/api/auth/logout', {}); } catch (e) { /* ignore */ }
-    try { await supabase.auth.signOut(); } catch (e) { /* ignore */ }
+    try { await supabase.auth.signOut({ scope: 'local' }); } catch (e) { /* ignore */ }
     cachedAccessToken = ''; tokenCheckedAt = 0;
     account = null; renderAccount(); setStatus('LOGGED OUT');
     refreshAccount();

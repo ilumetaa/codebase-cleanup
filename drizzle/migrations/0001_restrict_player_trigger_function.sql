@@ -1,0 +1,1 @@
+REVOKE EXECUTE ON FUNCTION public.handle_new_smashdown_player() FROM public, anon, authenticated;
