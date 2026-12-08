@@ -1,0 +1,18 @@
+{
+  "source": "code-archive",
+  "capabilities": [
+    {"capability":"3D SMASHDOWN game and pixel menu","source":"src/game and src/app/page.tsx","outcome":"migrate","status":"in_progress","next_action":"Adapt the browser-only game to the TanStack Start index route."},
+    {"capability":"Application database schema","source":"src/db/schema.ts (users, sessions)","outcome":"migrate","status":"in_progress","next_action":"Recreate player profiles and persistent stats in Lovable Cloud; replace custom sessions with managed auth."},
+    {"capability":"Existing application records","source":"archive inspection","outcome":"migrate","status":"pending","next_action":"Request sanitized CSV or JSON exports after preview; no record export was attached."},
+    {"capability":"Registered and guest authentication","source":"src/lib/auth.ts and /api/auth routes","outcome":"migrate","status":"in_progress","next_action":"Use Lovable Cloud email authentication while preserving guest play and stat continuity."},
+    {"capability":"Existing auth identities","source":"archive inspection","outcome":"migrate","status":"pending","next_action":"Request user emails and original IDs after preview; old passwords and sessions do not carry over."},
+    {"capability":"Authorization and per-player stats","source":"src/lib/auth.ts and src/lib/stats.ts","outcome":"migrate","status":"in_progress","next_action":"Restrict profile writes and record kills/deaths through trusted server logic."},
+    {"capability":"Multiplayer rooms, chat, PvP, voting and map state","source":"src/lib/mpServer.ts and src/game/multiplayer.js","outcome":"migrate","status":"in_progress","next_action":"Replace process-local room state with Cloud-backed multiplayer state and preserve the client protocol."},
+    {"capability":"Public auth, health and multiplayer endpoints","source":"src/app/api","outcome":"migrate","status":"in_progress","next_action":"Recreate compatible HTTP endpoints and health check without exposing private data."},
+    {"capability":"Uploaded files and storage","source":"archive inspection","outcome":"absent","status":"verified","next_action":"No uploaded-file storage was detected."},
+    {"capability":"External payments, email, AI and analytics providers","source":"archive inspection","outcome":"absent","status":"verified","next_action":"No compatible external providers were detected."},
+    {"capability":"Schedules, webhooks and OAuth callbacks","source":"archive inspection","outcome":"absent","status":"verified","next_action":"No external schedules, webhooks or third-party OAuth callbacks were detected."},
+    {"capability":"DATABASE_URL configuration","source":"src/db/index.ts","outcome":"replace","status":"in_progress","next_action":"Use the connected Lovable Cloud database; do not request the old platform variable."},
+    {"capability":"Cutover and verification","source":"complete application","outcome":"migrate","status":"in_progress","next_action":"Verify game boot, account flows, multiplayer behavior, persistence and representative routes."}
+  ]
+}
